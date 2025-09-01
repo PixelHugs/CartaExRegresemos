@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atrapa Corazones ❤️ — Para Mi Ex</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #2b0a3d;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+    }
+
+    .game-wrap {
+      width: 800px;
+      max-width: 95vw;
+      height: 600px;
+      max-height: 85vh;
+      background: #4a148c;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 25px rgba(255, 0, 100, 0.5);
+    }
+
+    header {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffb3e0;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .catcher {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 50px;
+      background: #d81b60;
+      border-radius: 25px;
+      text-align: center;
+      line-height: 50px;
+      font-size: 30px;
+      cursor: grab;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .heart {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      font-size: 40px;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.1);
+      }
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Mensaje final */
+    #finalMessage {
+      position: absolute;
+      bottom: 20px;
+      font-size: 2em;
+      color: #ffb3e0;
+      text-shadow: 2px 2px 5px black;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    #finalMessage.show {
+      opacity: 1;
+    }
+
+    /* Estilos para la pantalla de inicio */
+    #startScreen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff6b8b, #a239b9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    #startScreen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #startButton {
+      padding: 20px 40px;
+      font-size: 2.2em;
+      font-weight: bold;
+      color: #4a148c;
+      background: #ffecb3;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    #startButton:hover {
+      background: #ffe082;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    #startScreen h1 {
+      font-size: 4em;
+      margin-bottom: 30px;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-30px);
+      }
+
+      60% {
+        transform: translateY(-15px);
+      }
+    }
+
+    #startScreen p {
+      font-size: 1.5em;
+      color: #fff;
+      margin-bottom: 50px;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.4;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game-wrap" id="gameWrap">
+    <div id="startScreen">
+      <h1>Regresemos 😔💔❤️</h1>
+      <p>Un juego para recordar los viejos tiempos espero y te guste este detalle 😔💔💖</p>
+      <button id="startButton">Inicia el juego</button>
+    </div>
+
+    <header>Corazones: <span id="score">0</span>/10</header>
+    <div class="catcher" id="catcher">💌</div>
+    <div class="overlay" id="overlay">
+      <video id="scaryVideo" muted>
+        <source src="videoTerrror.mp4"
+          type="video/mp4">
+      </video>
+      <div id="finalMessage">😅Jajaja no quiero volver<br>ya supere esos ojos mentirosos👀<br> Espero que el susto del video te haya gustado 👻😂."💖<br><br><br><br><br><br>¿Se lo mandarias a tu ex?.
+😏  </div>
+    </div>
+    <audio id="catchSound" src="catch.mp3"></audio>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById("gameWrap");
+    const catcher = document.getElementById("catcher");
+    const scoreEl = document.getElementById("score");
+    const overlay = document.getElementById("overlay");
+    const scaryVideo = document.getElementById("scaryVideo");
+    const catchSound = document.getElementById("catchSound");
+    const startScreen = document.getElementById("startScreen");
+    const startButton = document.getElementById("startButton");
+    const finalMessage = document.getElementById("finalMessage");
+
+    let score = 0, target = 10, hearts = [];
+    let gameInterval;
+    let gameRunning = false;
+
+    function prePlayVideo() {
+      scaryVideo.play().then(() => {
+        console.log("Video pre-reproducido exitosamente.");
+      }).catch(e => {
+        console.error("Fallo la pre-reproduccion del video:", e);
+      });
+    }
+
+    function startGame() {
+      startScreen.classList.add("hidden");
+      gameRunning = true;
+      prePlayVideo();
+      gameInterval = setInterval(spawnHeart, 1000);
+      update();
+    }
+
+    startButton.addEventListener('click', startGame);
+
+    function placeCatcher(x) {
+      if (!gameRunning) return;
+      const rect = gameArea.getBoundingClientRect();
+      const max = rect.width - catcher.offsetWidth;
+      catcher.style.left = Math.max(0, Math.min(max, x - catcher.offsetWidth / 2)) + "px";
+    }
+    gameArea.addEventListener("mousemove", e => {
+      placeCatcher(e.clientX - gameArea.getBoundingClientRect().left);
+    });
+    gameArea.addEventListener("touchmove", e => {
+      placeCatcher(e.touches[0].clientX - gameArea.getBoundingClientRect().left);
+      e.preventDefault();
+    }, { passive: false });
+
+    function spawnHeart() {
+      if (!gameRunning) return;
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = "❤️";
+      h.style.left = Math.random() * (gameArea.clientWidth - 50) + "px";
+      h.style.top = "-50px";
+      gameArea.appendChild(h);
+      hearts.push(h);
+    }
+
+    function update() {
+      if (!gameRunning) {
+        requestAnimationFrame(update);
+        return;
+      }
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i];
+        h.style.top = (parseFloat(h.style.top) + 3) + "px";
+        if (h.getBoundingClientRect().bottom >= catcher.getBoundingClientRect().top &&
+          h.getBoundingClientRect().left < catcher.getBoundingClientRect().right &&
+          h.getBoundingClientRect().right > catcher.getBoundingClientRect().left) {
+          h.remove();
+          hearts.splice(i, 1);
+          score++;
+          scoreEl.textContent = score;
+          catchSound.play().catch(() => { });
+          if (score >= target) {
+            endGame();
+            return;
+          }
+        } else if (parseFloat(h.style.top) > gameArea.clientHeight) {
+          h.remove();
+          hearts.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    function endGame() {
+      gameRunning = false;
+      clearInterval(gameInterval);
+      hearts.forEach(h => h.remove());
+      hearts = [];
+
+      overlay.classList.add("show");
+      scaryVideo.currentTime = 0;
+      scaryVideo.muted = false;
+      scaryVideo.play().catch(e => console.error("Video play at end failed:", e));
+
+      // Cuando termina el video → mostrar mensaje
+      scaryVideo.onended = () => {
+        finalMessage.classList.add("show");
+      };
+    }
+
+    update();
+  </script>
+</body>
+
+</html>
